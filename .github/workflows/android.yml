@@ -5,6 +5,12 @@ on:
     branches: ["**"]
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Yayınlanacak sürüm etiketi (örn. v1.0.0). Boş bırakılırsa yalnızca derleme yapılır."
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -36,9 +42,11 @@ jobs:
         run: ./gradlew assembleRelease
 
       - name: Name APK
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
-          REF_NAME="${GITHUB_REF_NAME//\//-}"
-          cp app/build/outputs/apk/release/app-release.apk "Momentum-${REF_NAME}.apk"
+          SAFE_NAME="${RELEASE_TAG//\//-}"
+          cp app/build/outputs/apk/release/app-release.apk "Momentum-${SAFE_NAME}.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -48,7 +56,9 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    # Runs for pushed v* tags, or for manual dispatches that provide a
+    # release_tag (the action then creates the tag itself via the API).
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -60,7 +70,9 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          name: Momentum ${{ github.ref_name }}
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Momentum ${{ inputs.release_tag || github.ref_name }}
           files: Momentum-*.apk
           generate_release_notes: true
           body: |
