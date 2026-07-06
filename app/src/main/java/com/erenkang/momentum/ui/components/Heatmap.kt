@@ -22,12 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.erenkang.momentum.data.Habit
 import com.erenkang.momentum.ui.theme.MomentumMotion
 import com.erenkang.momentum.ui.theme.habitColor
+import com.erenkang.momentum.ui.theme.rememberHaptics
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -95,7 +95,7 @@ private fun HeatmapCell(
     accent: Color,
     onClick: () -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
+    val haptic = rememberHaptics()
     val shape = RoundedCornerShape(4.dp)
     val target = when {
         done -> accent
@@ -119,7 +119,7 @@ private fun HeatmapCell(
             .clickable(enabled = !isFuture) {
                 // A light tick: editing history is a fine-grained selection
                 // gesture, not a primary confirmation.
-                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                haptic(HapticFeedbackType.SegmentTick)
                 onClick()
             },
     )

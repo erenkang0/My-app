@@ -15,7 +15,17 @@
     <string name="no_streak">No streak yet</string>
     <string name="toggle_done">Toggle</string>
     <string name="more_options">More options</string>
-    <string name="export_data">Export data</string>
+    <string name="search">Search</string>
+    <string name="search_habits">Search habits…</string>
+    <string name="no_results">No results found</string>
+    <string name="sort_created">By date added</string>
+    <string name="sort_name">By name</string>
+    <string name="sort_streak">By streak</string>
+    <string name="archived_section">Archive (%1$d)</string>
+    <string name="deleted_habit">"%1$s" deleted</string>
+    <string name="undo">Undo</string>
+    <string name="export_data">Export JSON</string>
+    <string name="export_csv">Export CSV</string>
     <string name="import_data">Import data</string>
     <string name="export_done">Backup saved 💾</string>
     <string name="export_failed">Export failed</string>
@@ -26,8 +36,10 @@
     <string name="add_habit">New habit</string>
     <string name="edit_habit">Edit habit</string>
     <string name="habit_name">Habit name</string>
+    <string name="note_hint">Note (optional)</string>
     <string name="emoji">Icon</string>
     <string name="color">Color</string>
+    <string name="weekly_goal">Weekly goal</string>
     <string name="save">Save</string>
 
     <!-- Detail -->
@@ -35,6 +47,10 @@
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
+    <string name="archive">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="archived_label">Archived</string>
+    <string name="note">Note</string>
     <string name="delete_confirm_title">Delete habit?</string>
     <string name="delete_confirm_text">"%1$s" and its entire history will be permanently deleted.</string>
     <string name="started_on">Started on %1$s</string>
@@ -46,4 +62,63 @@
     <string name="success_rate">Success rate</string>
     <string name="rate_value">%1$d%%</string>
     <string name="last_weeks">Last %1$d weeks</string>
+
+    <!-- Stats -->
+    <string name="stats">Statistics</string>
+    <string name="share">Share</string>
+    <string name="share_stats">I\'m tracking %1$d habits on Momentum: my longest streak is %2$d days 🔥 with %3$d total completions! 💪</string>
+    <string name="total_all">Total completions</string>
+    <string name="longest_ever">Longest streak</string>
+    <string name="last_7_days">Last 7 days</string>
+    <string name="by_weekday">By day of week</string>
+    <string name="top_streaks">Top streaks</string>
+    <string name="badges">Badges</string>
+    <string name="badge_first_habit">First habit</string>
+    <string name="badge_first_done">First completion</string>
+    <string name="badge_completions">%1$d completions</string>
+    <string name="badge_habits">%1$d habits</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_black">Black</string>
+    <string name="dynamic_color">Dynamic color</string>
+    <string name="dynamic_color_desc">Match your wallpaper colors (Material You)</string>
+    <string name="haptics">Haptic feedback</string>
+    <string name="haptics_desc">Vibration feedback on touch</string>
+    <string name="reminder_section">Reminder</string>
+    <string name="daily_reminder">Daily reminder</string>
+    <string name="daily_reminder_desc">Get notified about unfinished habits</string>
+    <string name="reminder_time">Reminder time</string>
+    <string name="notification_permission_needed">Notification permission not granted</string>
+    <string name="reminder_channel_name">Reminders</string>
+    <string name="reminder_title">Your habits are waiting 🔥</string>
+    <string name="reminder_text">%1$d habits left today</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="source_code">Source code</string>
+    <string name="license">License</string>
+
+    <!-- Widget -->
+    <string name="widget_description">Your habit progress for today</string>
+
+    <!-- Quotes of the day -->
+    <string-array name="quotes">
+        <item>Small steps bring big changes.</item>
+        <item>The choice you make today shapes who you are tomorrow.</item>
+        <item>Consistency over perfection.</item>
+        <item>A chain is as strong as its weakest link — don\'t break the chain!</item>
+        <item>Motivation gets you started, habit keeps you going.</item>
+        <item>1% better every day is 37x better in a year.</item>
+        <item>The best time to start was yesterday. The second best time is now.</item>
+        <item>Discipline is the bridge between goals and excuses.</item>
+        <item>Drop by drop makes a lake.</item>
+        <item>Win today, and tomorrow takes care of itself.</item>
+        <item>The moment you want to quit is often the moment you\'re closest to winning.</item>
+        <item>Your habits are votes for the person you\'re becoming.</item>
+    </string-array>
 </resources>

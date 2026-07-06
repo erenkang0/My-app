@@ -31,14 +31,18 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -56,8 +60,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,9 +71,11 @@ import com.erenkang.momentum.ui.components.Heatmap
 import com.erenkang.momentum.ui.rememberToday
 import com.erenkang.momentum.ui.theme.MomentumMotion
 import com.erenkang.momentum.ui.theme.habitColor
+import com.erenkang.momentum.ui.theme.rememberHaptics
 import com.erenkang.momentum.util.bestStreak
 import com.erenkang.momentum.util.completionRate
 import com.erenkang.momentum.util.currentStreak
+import com.erenkang.momentum.util.doneThisWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -83,7 +89,8 @@ fun DetailScreen(
     habit: Habit?,
     onBack: () -> Unit,
     onToggle: (epochDay: Long) -> Unit,
-    onUpdate: (name: String, emoji: String, colorIndex: Int) -> Unit,
+    onUpdate: (name: String, emoji: String, colorIndex: Int, weeklyTarget: Int, note: String) -> Unit,
+    onArchivedChange: (Boolean) -> Unit,
     onDelete: () -> Unit,
 ) {
     if (habit == null) {
@@ -93,9 +100,10 @@ fun DetailScreen(
     }
 
     val today = rememberToday()
-    val haptic = LocalHapticFeedback.current
+    val haptic = rememberHaptics()
     var showEditSheet by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var menuOpen by remember { mutableStateOf(false) }
     val accent = habitColor(habit.colorIndex)
     val locale = Locale.getDefault()
     val createdText = remember(habit.createdAtEpochDay, locale) {
@@ -122,16 +130,51 @@ fun DetailScreen(
                             contentDescription = stringResource(R.string.edit),
                         )
                     }
-                    IconButton(
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            showDeleteDialog = true
-                        },
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Delete,
-                            contentDescription = stringResource(R.string.delete),
-                        )
+                    Box {
+                        IconButton(onClick = { menuOpen = true }) {
+                            Icon(
+                                imageVector = Icons.Rounded.MoreVert,
+                                contentDescription = stringResource(R.string.more_options),
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = menuOpen,
+                            onDismissRequest = { menuOpen = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            if (habit.archived) R.string.unarchive else R.string.archive,
+                                        ),
+                                    )
+                                },
+                                onClick = {
+                                    menuOpen = false
+                                    onArchivedChange(!habit.archived)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = stringResource(R.string.delete),
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Delete,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.error,
+                                    )
+                                },
+                                onClick = {
+                                    menuOpen = false
+                                    haptic(HapticFeedbackType.LongPress)
+                                    showDeleteDialog = true
+                                },
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -164,6 +207,14 @@ fun DetailScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (habit.archived) {
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = "📦 " + stringResource(R.string.archived_label),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.outline,
+                        )
+                    }
                 }
             }
 
@@ -175,7 +226,11 @@ fun DetailScreen(
                 onToggle = { onToggle(today) },
             )
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
+
+            WeeklyGoalCard(habit = habit, today = today, accent = accent)
+
+            Spacer(Modifier.height(16.dp))
 
             val streak = currentStreak(habit.completions, today)
             val best = bestStreak(habit.completions)
@@ -213,7 +268,7 @@ fun DetailScreen(
                 )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -237,6 +292,30 @@ fun DetailScreen(
                 }
             }
 
+            if (habit.note.isNotBlank()) {
+                Spacer(Modifier.height(16.dp))
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                ) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(
+                            text = stringResource(R.string.note),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = habit.note,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+
             Spacer(Modifier.height(32.dp))
         }
     }
@@ -249,7 +328,7 @@ fun DetailScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.Reject)
+                        haptic(HapticFeedbackType.Reject)
                         showDeleteDialog = false
                         onDelete()
                     },
@@ -272,11 +351,54 @@ fun DetailScreen(
         EditHabitSheet(
             initial = habit,
             onDismiss = { showEditSheet = false },
-            onSave = { name, emoji, colorIndex ->
-                onUpdate(name, emoji, colorIndex)
+            onSave = { name, emoji, colorIndex, weeklyTarget, note ->
+                onUpdate(name, emoji, colorIndex, weeklyTarget, note)
                 showEditSheet = false
             },
         )
+    }
+}
+
+@Composable
+private fun WeeklyGoalCard(habit: Habit, today: Long, accent: Color) {
+    val doneWeek = doneThisWeek(habit.completions, today)
+    val met = doneWeek >= habit.weeklyTarget
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.weekly_goal),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = if (met) "🎯 $doneWeek/${habit.weeklyTarget}" else "$doneWeek/${habit.weeklyTarget}",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (met) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            val progress by animateFloatAsState(
+                targetValue = (doneWeek.toFloat() / habit.weeklyTarget).coerceIn(0f, 1f),
+                animationSpec = MomentumMotion.spatialSlow(),
+                label = "weeklyProgress",
+            )
+            LinearProgressIndicator(
+                progress = { progress.coerceIn(0f, 1f) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp),
+                color = accent,
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                strokeCap = StrokeCap.Round,
+            )
+        }
     }
 }
 
@@ -286,7 +408,7 @@ private fun TodayToggleButton(
     accent: Color,
     onToggle: () -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
+    val haptic = rememberHaptics()
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
 
@@ -308,9 +430,7 @@ private fun TodayToggleButton(
 
     Button(
         onClick = {
-            haptic.performHapticFeedback(
-                if (doneToday) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
-            )
+            haptic(if (doneToday) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
             onToggle()
         },
         modifier = Modifier

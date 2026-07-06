@@ -10,6 +10,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
@@ -42,16 +43,24 @@ private val MomentumShapes = Shapes(
 @Composable
 fun MomentumTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    // Pure-black surfaces for OLED screens; only meaningful with darkTheme.
+    blackTheme: Boolean = false,
     // minSdk is 35, so Material You dynamic color is always available.
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val colorScheme = when {
+    var colorScheme = when {
         dynamicColor && darkTheme -> dynamicDarkColorScheme(context)
         dynamicColor -> dynamicLightColorScheme(context)
         darkTheme -> DarkColors
         else -> LightColors
+    }
+    if (darkTheme && blackTheme) {
+        colorScheme = colorScheme.copy(
+            background = Color.Black,
+            surface = Color.Black,
+        )
     }
 
     MaterialTheme(

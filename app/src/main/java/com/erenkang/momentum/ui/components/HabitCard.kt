@@ -44,7 +44,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -53,7 +52,9 @@ import com.erenkang.momentum.R
 import com.erenkang.momentum.data.Habit
 import com.erenkang.momentum.ui.theme.MomentumMotion
 import com.erenkang.momentum.ui.theme.habitColor
+import com.erenkang.momentum.ui.theme.rememberHaptics
 import com.erenkang.momentum.util.currentStreak
+import com.erenkang.momentum.util.doneThisWeek
 
 @Composable
 fun HabitCard(
@@ -62,6 +63,7 @@ fun HabitCard(
     onClick: () -> Unit,
     onToggleToday: () -> Unit,
     modifier: Modifier = Modifier,
+    showCheck: Boolean = true,
 ) {
     val accent = habitColor(habit.colorIndex)
     val streak = currentStreak(habit.completions, today)
@@ -112,18 +114,36 @@ fun HabitCard(
                 Spacer(Modifier.height(2.dp))
                 StreakLabel(streak = streak)
                 Spacer(Modifier.height(8.dp))
-                WeekDots(habit = habit, today = today, accent = accent)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WeekDots(habit = habit, today = today, accent = accent)
+                    Spacer(Modifier.weight(1f))
+                    WeeklyGoalLabel(habit = habit, today = today, accent = accent)
+                }
             }
 
             Spacer(Modifier.width(12.dp))
 
-            CheckButton(
-                checked = habit.isDoneOn(today),
-                accent = accent,
-                onClick = onToggleToday,
-            )
+            if (showCheck) {
+                CheckButton(
+                    checked = habit.isDoneOn(today),
+                    accent = accent,
+                    onClick = onToggleToday,
+                )
+            }
         }
     }
+}
+
+/** Weekly goal progress, e.g. "3/5"; gains the accent and a target mark when met. */
+@Composable
+private fun WeeklyGoalLabel(habit: Habit, today: Long, accent: Color) {
+    val doneWeek = doneThisWeek(habit.completions, today)
+    val met = doneWeek >= habit.weeklyTarget
+    Text(
+        text = if (met) "🎯 $doneWeek/${habit.weeklyTarget}" else "$doneWeek/${habit.weeklyTarget}",
+        style = MaterialTheme.typography.labelSmall,
+        color = if (met) accent else MaterialTheme.colorScheme.outline,
+    )
 }
 
 /** Streak line with a vertical number-roll when the value changes. */
@@ -191,7 +211,7 @@ fun CheckButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptic = LocalHapticFeedback.current
+    val haptic = rememberHaptics()
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
 
@@ -228,9 +248,7 @@ fun CheckButton(
                 // Distinct on/off textures, as recommended by the platform
                 // haptics guidelines: ToggleOn when completing, ToggleOff
                 // when un-completing.
-                haptic.performHapticFeedback(
-                    if (checked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
-                )
+                haptic(if (checked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
                 onClick()
             },
         contentAlignment = Alignment.Center,

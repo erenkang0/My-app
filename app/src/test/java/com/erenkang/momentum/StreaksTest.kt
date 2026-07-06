@@ -3,8 +3,11 @@ package com.erenkang.momentum
 import com.erenkang.momentum.util.bestStreak
 import com.erenkang.momentum.util.completionRate
 import com.erenkang.momentum.util.currentStreak
+import com.erenkang.momentum.util.doneThisWeek
+import com.erenkang.momentum.util.weekStart
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.time.LocalDate
 
 class StreaksTest {
 
@@ -71,5 +74,31 @@ class StreaksTest {
     @Test
     fun `completion rate is zero without completions`() {
         assertEquals(0f, completionRate(emptySet(), today - 30, today), 0.0001f)
+    }
+
+    // 2026-01-05 is a Monday.
+    private val monday = LocalDate.of(2026, 1, 5).toEpochDay()
+
+    @Test
+    fun `week start of a monday is itself`() {
+        assertEquals(monday, weekStart(monday))
+    }
+
+    @Test
+    fun `week start of a sunday is the previous monday`() {
+        assertEquals(monday, weekStart(monday + 6))
+    }
+
+    @Test
+    fun `done this week counts monday through today only`() {
+        val wednesday = monday + 2
+        val completions = setOf(monday, monday + 1, monday - 1, monday + 5)
+        // monday-1 is last week; monday+5 is in the future relative to wednesday.
+        assertEquals(2, doneThisWeek(completions, wednesday))
+    }
+
+    @Test
+    fun `done this week is zero with no completions`() {
+        assertEquals(0, doneThisWeek(emptySet(), monday + 3))
     }
 }

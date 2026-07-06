@@ -46,7 +46,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,6 +53,7 @@ import com.erenkang.momentum.R
 import com.erenkang.momentum.data.Habit
 import com.erenkang.momentum.ui.theme.HabitColors
 import com.erenkang.momentum.ui.theme.MomentumMotion
+import com.erenkang.momentum.ui.theme.rememberHaptics
 
 /** Curated icon choices; broad enough to cover most habits. */
 private val HabitEmojis = listOf(
@@ -67,13 +67,15 @@ private val HabitEmojis = listOf(
 fun EditHabitSheet(
     initial: Habit?,
     onDismiss: () -> Unit,
-    onSave: (name: String, emoji: String, colorIndex: Int) -> Unit,
+    onSave: (name: String, emoji: String, colorIndex: Int, weeklyTarget: Int, note: String) -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
+    val haptic = rememberHaptics()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var emoji by remember { mutableStateOf(initial?.emoji ?: HabitEmojis.first()) }
     var colorIndex by remember { mutableIntStateOf(initial?.colorIndex ?: 0) }
+    var weeklyTarget by remember { mutableIntStateOf(initial?.weeklyTarget ?: 7) }
+    var note by remember { mutableStateOf(initial?.note ?: "") }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
@@ -102,6 +104,18 @@ fun EditHabitSheet(
                 shape = MaterialTheme.shapes.medium,
             )
 
+            Spacer(Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.note_hint)) },
+                minLines = 2,
+                maxLines = 3,
+                shape = MaterialTheme.shapes.medium,
+            )
+
             Spacer(Modifier.height(20.dp))
 
             Text(
@@ -118,7 +132,7 @@ fun EditHabitSheet(
                         emoji = candidate,
                         selected = candidate == emoji,
                         onSelect = {
-                            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            haptic(HapticFeedbackType.SegmentTick)
                             emoji = candidate
                         },
                     )
@@ -141,8 +155,31 @@ fun EditHabitSheet(
                         color = color,
                         selected = index == colorIndex,
                         onSelect = {
-                            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            haptic(HapticFeedbackType.SegmentTick)
                             colorIndex = index
+                        },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(20.dp))
+
+            Text(
+                text = stringResource(R.string.weekly_goal),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(10.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                (1..7).forEach { target ->
+                    TargetCell(
+                        value = target,
+                        selected = target == weeklyTarget,
+                        onSelect = {
+                            haptic(HapticFeedbackType.SegmentTick)
+                            weeklyTarget = target
                         },
                     )
                 }
@@ -152,8 +189,8 @@ fun EditHabitSheet(
 
             Button(
                 onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-                    onSave(name, emoji, colorIndex)
+                    haptic(HapticFeedbackType.Confirm)
+                    onSave(name, emoji, colorIndex, weeklyTarget, note)
                 },
                 enabled = name.isNotBlank(),
                 modifier = Modifier
@@ -233,5 +270,47 @@ private fun ColorCell(color: Color, selected: Boolean, onSelect: () -> Unit) {
                 tint = Color.White,
             )
         }
+    }
+}
+
+@Composable
+private fun TargetCell(value: Int, selected: Boolean, onSelect: () -> Unit) {
+    val scale by animateFloatAsState(
+        targetValue = if (selected) 1.1f else 1f,
+        animationSpec = MomentumMotion.spatialBouncy(),
+        label = "targetScale",
+    )
+    val background by animateColorAsState(
+        targetValue = if (selected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        },
+        animationSpec = MomentumMotion.effectsDefault(),
+        label = "targetBackground",
+    )
+    val textColor by animateColorAsState(
+        targetValue = if (selected) {
+            MaterialTheme.colorScheme.onPrimary
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        },
+        animationSpec = MomentumMotion.effectsDefault(),
+        label = "targetText",
+    )
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .scale(scale)
+            .clip(CircleShape)
+            .background(background)
+            .clickable(onClick = onSelect),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = value.toString(),
+            style = MaterialTheme.typography.titleSmall,
+            color = textColor,
+        )
     }
 }

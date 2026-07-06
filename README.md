@@ -8,13 +8,23 @@ Minimal, modern bir **alışkanlık takip** uygulaması. Jetpack Compose + Mater
 
 - ✅ **Tek dokunuşla işaretleme** — bugünkü alışkanlığını anında tamamla
 - 🔥 **Seri (streak) takibi** — mevcut seri, en iyi seri, toplam ve başarı oranı
-- 🗓️ **GitHub tarzı ısı haritası** — son 16 haftayı gör, geçmiş günleri dokunarak düzelt
-- 📊 **Günlük ilerleme halkası** — bugün kaç alışkanlık tamamlandı, tek bakışta
+- 🗓️ **GitHub tarzı ısı haritası** — son 15 haftayı gör, geçmiş günleri dokunarak düzelt
+- 🎯 **Haftalık hedef** — alışkanlık başına haftada 1–7 gün hedefi ve ilerleme çubuğu
+- 📊 **İstatistik ekranı** — son 7 gün ve haftanın günleri grafikleri, en iyi seriler
+- 🏅 **Rozetler** — seri ve tamamlama kilometre taşlarıyla başarılar vitrini
+- 🔔 **Günlük hatırlatıcı** — seçtiğin saatte, yalnızca eksik alışkanlık varsa bildirim
+- 🖼️ **Ana ekran widget'ı** — bugünkü ilerleme ve alışkanlık listesi (Glance)
 - 🎉 **Konfeti kutlaması** — günün tüm alışkanlıkları tamamlanınca
-- 🎨 **Material You** — duvar kağıdına uyum sağlayan dinamik renkler, açık/koyu tema
-- 📳 **Zengin haptikler** — ToggleOn/Off, Confirm, SegmentTick ile dokunsal geri bildirim
+- 🎨 **Material You** — dinamik renkler; Sistem/Açık/Koyu/AMOLED Siyah tema seçimi
+- 📳 **Zengin haptikler** — ToggleOn/Off, Confirm, SegmentTick (ayarlardan kapatılabilir)
 - 🌊 **M3 Expressive hareket fiziği** — yay (spring) tabanlı animasyonlar
-- 💾 **Yedekleme** — verilerini JSON olarak dışa/içe aktar
+- 🔍 **Arama ve sıralama** — ada/seriye/eklenmeye göre sırala, anında filtrele
+- 📦 **Arşivleme** — alışkanlığı geçmişiyle birlikte sakla, listeden kaldır
+- 📝 **Notlar** — alışkanlık başına serbest not alanı
+- ↩️ **Geri al** — yanlışlıkla silmeleri tek dokunuşla kurtar
+- 💬 **Günün sözü** — her gün değişen motivasyon cümlesi
+- 📤 **Paylaşım** — istatistik özetini tek dokunuşla paylaş
+- 💾 **Yedekleme** — JSON dışa/içe aktarım + CSV dışa aktarım
 - 🌍 **Türkçe + İngilizce** — sistem diline ve uygulama başına dil ayarına uyar
 - 📱 **Temalı simge, öngörülü geri hareketi, kenardan kenara tasarım**
 

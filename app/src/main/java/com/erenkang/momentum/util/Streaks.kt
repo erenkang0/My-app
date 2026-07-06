@@ -34,3 +34,13 @@ fun completionRate(completions: Set<Long>, createdAtEpochDay: Long, today: Long)
     val done = completions.count { it in createdAtEpochDay..today }
     return (done.toFloat() / daysTracked).coerceIn(0f, 1f)
 }
+
+/** Epoch day of the Monday of the week containing [today]. */
+fun weekStart(today: Long): Long =
+    today - (java.time.LocalDate.ofEpochDay(today).dayOfWeek.value - 1)
+
+/** Completions in the current week (Monday..today). */
+fun doneThisWeek(completions: Set<Long>, today: Long): Int {
+    val start = weekStart(today)
+    return completions.count { it in start..today }
+}

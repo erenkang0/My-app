@@ -15,6 +15,14 @@ data class Habit(
     val colorIndex: Int = 0,
     val createdAtEpochDay: Long,
     val completions: Set<Long> = emptySet(),
+    // The fields below have defaults so v1.0.0 backups and stored data
+    // deserialize unchanged.
+    /** Days per week the user aims for; 7 = every day. */
+    val weeklyTarget: Int = 7,
+    /** Free-form note shown on the detail screen. */
+    val note: String = "",
+    /** Archived habits are hidden from the daily flow but keep history. */
+    val archived: Boolean = false,
 ) {
     fun isDoneOn(epochDay: Long): Boolean = epochDay in completions
 }
