@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home -->
+    <string name="today">Today</string>
+    <string name="greeting_morning">Good morning 👋</string>
+    <string name="greeting_afternoon">Good afternoon 👋</string>
+    <string name="greeting_evening">Good evening 👋</string>
+    <string name="greeting_night">Good night 🌙</string>
+    <string name="summary_all_done">Amazing, everything is done today! 🎉</string>
+    <string name="summary_in_progress">Nice going, keep it up!</string>
+    <string name="summary_none_done">Check off a habit to start your day.</string>
+    <string name="empty_title">No habits yet</string>
+    <string name="empty_body">Tap the + button in the corner to add your first habit and start a streak.</string>
+    <string name="streak_days">%1$d day streak</string>
+    <string name="no_streak">No streak yet</string>
+    <string name="toggle_done">Toggle</string>
+    <string name="more_options">More options</string>
+    <string name="export_data">Export data</string>
+    <string name="import_data">Import data</string>
+    <string name="export_done">Backup saved 💾</string>
+    <string name="export_failed">Export failed</string>
+    <string name="import_done">Data restored ✅</string>
+    <string name="import_failed">File could not be read or is invalid</string>
+
+    <!-- Add / edit -->
+    <string name="add_habit">New habit</string>
+    <string name="edit_habit">Edit habit</string>
+    <string name="habit_name">Habit name</string>
+    <string name="emoji">Icon</string>
+    <string name="color">Color</string>
+    <string name="save">Save</string>
+
+    <!-- Detail -->
+    <string name="back">Back</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_confirm_title">Delete habit?</string>
+    <string name="delete_confirm_text">"%1$s" and its entire history will be permanently deleted.</string>
+    <string name="started_on">Started on %1$s</string>
+    <string name="mark_today">Mark today</string>
+    <string name="done_today">Done today</string>
+    <string name="current_streak">Current streak</string>
+    <string name="best_streak">Best streak</string>
+    <string name="total_completions">Total</string>
+    <string name="success_rate">Success rate</string>
+    <string name="rate_value">%1$d%%</string>
+    <string name="last_weeks">Last %1$d weeks</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="tr">
+    <string name="app_name" translatable="false">Momentum</string>
+
+    <!-- Ana ekran -->
+    <string name="today">Bugün</string>
+    <string name="greeting_morning">Günaydın 👋</string>
+    <string name="greeting_afternoon">İyi günler 👋</string>
+    <string name="greeting_evening">İyi akşamlar 👋</string>
+    <string name="greeting_night">İyi geceler 🌙</string>
+    <string name="summary_all_done">Harikasın, bugün her şey tamam! 🎉</string>
+    <string name="summary_in_progress">Güzel gidiyor, böyle devam!</string>
+    <string name="summary_none_done">Güne başlamak için bir alışkanlığı işaretle.</string>
+    <string name="empty_title">Henüz alışkanlık yok</string>
+    <string name="empty_body">Sağ alttaki + düğmesine dokun, ilk alışkanlığını ekle ve serini başlat.</string>
+    <string name="streak_days">%1$d gün seri</string>
+    <string name="no_streak">Henüz seri yok</string>
+    <string name="toggle_done">İşaretle</string>
+    <string name="more_options">Daha fazla seçenek</string>
+    <string name="export_data">Verileri dışa aktar</string>
+    <string name="import_data">Verileri içe aktar</string>
+    <string name="export_done">Yedek kaydedildi 💾</string>
+    <string name="export_failed">Dışa aktarma başarısız oldu</string>
+    <string name="import_done">Veriler geri yüklendi ✅</string>
+    <string name="import_failed">Dosya okunamadı veya geçersiz</string>
+
+    <!-- Ekleme / düzenleme -->
+    <string name="add_habit">Yeni alışkanlık</string>
+    <string name="edit_habit">Alışkanlığı düzenle</string>
+    <string name="habit_name">Alışkanlık adı</string>
+    <string name="emoji">Simge</string>
+    <string name="color">Renk</string>
+    <string name="save">Kaydet</string>
+
+    <!-- Detay -->
+    <string name="back">Geri</string>
+    <string name="edit">Düzenle</string>
+    <string name="delete">Sil</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="delete_confirm_title">Alışkanlık silinsin mi?</string>
+    <string name="delete_confirm_text">"%1$s" ve tüm geçmişi kalıcı olarak silinecek.</string>
+    <string name="started_on">%1$s tarihinde başladı</string>
+    <string name="mark_today">Bugünü işaretle</string>
+    <string name="done_today">Bugün tamamlandı</string>
+    <string name="current_streak">Mevcut seri</string>
+    <string name="best_streak">En iyi seri</string>
+    <string name="total_completions">Toplam</string>
+    <string name="success_rate">Başarı oranı</string>
+    <string name="rate_value">%%%1$d</string>
+    <string name="last_weeks">Son %1$d hafta</string>
+</resources>
