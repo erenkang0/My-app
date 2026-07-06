@@ -75,6 +75,8 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
+private const val HEATMAP_WEEKS = 15
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
@@ -222,11 +224,16 @@ fun DetailScreen(
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(
-                        text = stringResource(R.string.last_weeks, 16),
+                        text = stringResource(R.string.last_weeks, HEATMAP_WEEKS),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Spacer(Modifier.height(14.dp))
-                    Heatmap(habit = habit, today = today, onToggleDay = onToggle)
+                    Heatmap(
+                        habit = habit,
+                        today = today,
+                        onToggleDay = onToggle,
+                        weeks = HEATMAP_WEEKS,
+                    )
                 }
             }
 

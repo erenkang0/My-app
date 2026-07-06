@@ -43,7 +43,9 @@ fun Heatmap(
     today: Long,
     onToggleDay: (Long) -> Unit,
     modifier: Modifier = Modifier,
-    weeks: Int = 16,
+    // 15 weeks keeps the full grid within a 360dp-wide screen:
+    // 14dp labels + 6dp gap + 15*14dp cells + 14*3dp gaps = 272dp.
+    weeks: Int = 15,
 ) {
     val accent = habitColor(habit.colorIndex)
     val mondayThisWeek = today - (LocalDate.ofEpochDay(today).dayOfWeek.value - 1)
